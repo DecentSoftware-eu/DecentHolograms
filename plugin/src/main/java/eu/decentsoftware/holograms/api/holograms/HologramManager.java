@@ -93,9 +93,12 @@ public class HologramManager extends Ticked {
             return;
         }
 
-        if (!hologram.isVisible(player) && hologram.canShow(player) && hologram.isInDisplayRange(player)) {
+        // Check the range first, so permissions are only checked for holograms near the player.
+        boolean visible = hologram.isVisible(player);
+        boolean shouldBeVisible = hologram.isInDisplayRange(player) && hologram.canShow(player);
+        if (shouldBeVisible && !visible) {
             hologram.show(player, hologram.getPlayerPage(player));
-        } else if (hologram.isVisible(player) && !(hologram.canShow(player) && hologram.isInDisplayRange(player))) {
+        } else if (!shouldBeVisible && visible) {
             hologram.hide(player);
         }
     }
