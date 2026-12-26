@@ -95,6 +95,8 @@ class VersionTest {
             assertEquals(Optional.of(Version.v26_1), resolve("26.1", ServerPlatformType.PAPER));
             assertEquals(Optional.of(Version.v26_1), resolve("26.1.2", ServerPlatformType.PAPER));
             assertEquals(Optional.of(Version.v26_2), resolve("26.2", ServerPlatformType.SPIGOT));
+            assertEquals(Optional.of(Version.v26_2), resolve("26.4", ServerPlatformType.PAPER));
+            assertEquals(Optional.of(Version.v26_2), resolve("26.4.1", ServerPlatformType.PAPER));
         }
 
         @Test
